@@ -1,0 +1,21 @@
+{
+	"id": "a2593bc2-f85c-4fcf-8224-71a62e293982",
+	"values": [
+		{
+			"key": "baseurl",
+			"value": "https://fakestoreapi.com/",
+			"type": "default",
+			"enabled": true
+		},
+		{
+			"key": "BaseUrl",
+			"value": "https://jsonplaceholder.typicode.com",
+			"type": "default",
+			"enabled": true
+		}
+	],
+	"name": "Globals",
+	"_postman_variable_scope": "globals",
+	"_postman_exported_at": "2025-09-16T06:33:31.967Z",
+	"_postman_exported_using": "Postman/11.63.0"
+}

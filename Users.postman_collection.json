@@ -1,0 +1,824 @@
+{
+	"info": {
+		"_postman_id": "93b50fcc-2a72-4d9f-94a5-23a3a08a6913",
+		"name": "Users",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "48326504"
+	},
+	"item": [
+		{
+			"name": "Get All Users",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"const jsonData = pm.response.json();\r",
+							"\r",
+							"pm.test(\"Status code is 200\", function () {\r",
+							"    pm.response.to.have.status(200);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Validate Response as Non-Empty Array of Users\",()=>{\r",
+							"    pm.expect(jsonData).to.be.a('array').and.not.be.empty;\r",
+							"});\r",
+							"\r",
+							"pm.collectionVariables.set(\"ExpectedUserCountUserCount\",jsonData.length);\r",
+							"pm.test(\"Validate User Count\", () => {\r",
+							"    pm.expect(jsonData.length).to.eql(pm.collectionVariables.get(\"ExpectedUserCountUserCount\"));\r",
+							"});\r",
+							"\r",
+							"\r",
+							"pm.test(\"Verify returned users are unique\",()=> {\r",
+							"    var userIds = jsonData.map(user => user.id);\r",
+							"    var uniqueIds = new Set(userIds);\r",
+							"    pm.expect(uniqueIds.size).to.eql(userIds.length); \r",
+							"});\r",
+							"\r",
+							"const singleuser_schema =\r",
+							"{\r",
+							"  \"type\": \"object\",\r",
+							"  \"properties\": {\r",
+							"    \"id\": {\r",
+							"      \"type\": \"integer\"\r",
+							"    },\r",
+							"    \"name\": {\r",
+							"      \"type\": \"string\"\r",
+							"    },\r",
+							"    \"username\": {\r",
+							"      \"type\": \"string\"\r",
+							"    },\r",
+							"    \"email\": {\r",
+							"      \"type\": \"string\"\r",
+							"    },\r",
+							"    \"address\": {\r",
+							"      \"type\": \"object\",\r",
+							"      \"properties\": {\r",
+							"        \"street\": {\r",
+							"          \"type\": \"string\"\r",
+							"        },\r",
+							"        \"suite\": {\r",
+							"          \"type\": \"string\"\r",
+							"        },\r",
+							"        \"city\": {\r",
+							"          \"type\": \"string\"\r",
+							"        },\r",
+							"        \"zipcode\": {\r",
+							"          \"type\": \"string\"\r",
+							"        },\r",
+							"        \"geo\": {\r",
+							"          \"type\": \"object\",\r",
+							"          \"properties\": {\r",
+							"            \"lat\": {\r",
+							"              \"type\": \"string\"\r",
+							"            },\r",
+							"            \"lng\": {\r",
+							"              \"type\": \"string\"\r",
+							"            }\r",
+							"          },\r",
+							"          \"required\": [\r",
+							"            \"lat\",\r",
+							"            \"lng\"\r",
+							"          ]\r",
+							"        }\r",
+							"      },\r",
+							"      \"required\": [\r",
+							"        \"street\",\r",
+							"        \"suite\",\r",
+							"        \"city\",\r",
+							"        \"zipcode\",\r",
+							"        \"geo\"\r",
+							"      ]\r",
+							"    },\r",
+							"    \"phone\": {\r",
+							"      \"type\": \"string\"\r",
+							"    },\r",
+							"    \"website\": {\r",
+							"      \"type\": \"string\"\r",
+							"    },\r",
+							"    \"company\": {\r",
+							"      \"type\": \"object\",\r",
+							"      \"properties\": {\r",
+							"        \"name\": {\r",
+							"          \"type\": \"string\"\r",
+							"        },\r",
+							"        \"catchPhrase\": {\r",
+							"          \"type\": \"string\"\r",
+							"        },\r",
+							"        \"bs\": {\r",
+							"          \"type\": \"string\"\r",
+							"        }\r",
+							"      },\r",
+							"      \"required\": [\r",
+							"        \"name\",\r",
+							"        \"catchPhrase\",\r",
+							"        \"bs\"\r",
+							"      ]\r",
+							"    }\r",
+							"  },\r",
+							"  \"required\": [\r",
+							"    \"id\",\r",
+							"    \"name\",\r",
+							"    \"username\",\r",
+							"    \"email\",\r",
+							"    \"address\",\r",
+							"    \"phone\",\r",
+							"    \"website\",\r",
+							"    \"company\"\r",
+							"  ]\r",
+							"}\r",
+							"\r",
+							"pm.test(\"Expected JSON schema validation\", function(){\r",
+							"    jsonData.forEach(function(item) {\r",
+							"        pm.expect(item).to.be.jsonSchema(singleuser_schema);\r",
+							"    });\r",
+							"});\r",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				},
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{BaseUrl}}/users",
+					"host": [
+						"{{BaseUrl}}"
+					],
+					"path": [
+						"users"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get Single User",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"const jsonData = pm.response.json();\r",
+							"\r",
+							"pm.test(\"Status code is 200\", function () {\r",
+							"    pm.response.to.have.status(200);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Validate Response as Non-Empty Object of Users\",()=>{\r",
+							"    pm.expect(jsonData).to.be.a('object').and.not.be.empty;\r",
+							"});\r",
+							"\r",
+							"const singleuser_schema =\r",
+							"{\r",
+							"  \"type\": \"object\",\r",
+							"  \"properties\": {\r",
+							"    \"id\": {\r",
+							"      \"type\": \"integer\"\r",
+							"    },\r",
+							"    \"name\": {\r",
+							"      \"type\": \"string\"\r",
+							"    },\r",
+							"    \"username\": {\r",
+							"      \"type\": \"string\"\r",
+							"    },\r",
+							"    \"email\": {\r",
+							"      \"type\": \"string\"\r",
+							"    },\r",
+							"    \"address\": {\r",
+							"      \"type\": \"object\",\r",
+							"      \"properties\": {\r",
+							"        \"street\": {\r",
+							"          \"type\": \"string\"\r",
+							"        },\r",
+							"        \"suite\": {\r",
+							"          \"type\": \"string\"\r",
+							"        },\r",
+							"        \"city\": {\r",
+							"          \"type\": \"string\"\r",
+							"        },\r",
+							"        \"zipcode\": {\r",
+							"          \"type\": \"string\"\r",
+							"        },\r",
+							"        \"geo\": {\r",
+							"          \"type\": \"object\",\r",
+							"          \"properties\": {\r",
+							"            \"lat\": {\r",
+							"              \"type\": \"string\"\r",
+							"            },\r",
+							"            \"lng\": {\r",
+							"              \"type\": \"string\"\r",
+							"            }\r",
+							"          },\r",
+							"          \"required\": [\r",
+							"            \"lat\",\r",
+							"            \"lng\"\r",
+							"          ]\r",
+							"        }\r",
+							"      },\r",
+							"      \"required\": [\r",
+							"        \"street\",\r",
+							"        \"suite\",\r",
+							"        \"city\",\r",
+							"        \"zipcode\",\r",
+							"        \"geo\"\r",
+							"      ]\r",
+							"    },\r",
+							"    \"phone\": {\r",
+							"      \"type\": \"string\"\r",
+							"    },\r",
+							"    \"website\": {\r",
+							"      \"type\": \"string\"\r",
+							"    },\r",
+							"    \"company\": {\r",
+							"      \"type\": \"object\",\r",
+							"      \"properties\": {\r",
+							"        \"name\": {\r",
+							"          \"type\": \"string\"\r",
+							"        },\r",
+							"        \"catchPhrase\": {\r",
+							"          \"type\": \"string\"\r",
+							"        },\r",
+							"        \"bs\": {\r",
+							"          \"type\": \"string\"\r",
+							"        }\r",
+							"      },\r",
+							"      \"required\": [\r",
+							"        \"name\",\r",
+							"        \"catchPhrase\",\r",
+							"        \"bs\"\r",
+							"      ]\r",
+							"    }\r",
+							"  },\r",
+							"  \"required\": [\r",
+							"    \"id\",\r",
+							"    \"name\",\r",
+							"    \"username\",\r",
+							"    \"email\",\r",
+							"    \"address\",\r",
+							"    \"phone\",\r",
+							"    \"website\",\r",
+							"    \"company\"\r",
+							"  ]\r",
+							"}\r",
+							"\r",
+							"pm.test(\"Expected JSON schema validation\", function(){\r",
+							"        pm.response.to.have.jsonSchema(singleuser_schema);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Validate the response body\", function () {\r",
+							"    pm.expect(jsonData.id).to.eql(parseInt(pm.collectionVariables.get(\"id\")));\r",
+							"})\r",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				},
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{BaseUrl}}/users/{{id}}",
+					"host": [
+						"{{BaseUrl}}"
+					],
+					"path": [
+						"users",
+						"{{id}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Add New User",
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				},
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"const jsonData = pm.response.json();\r",
+							"\r",
+							"pm.test(\"Status code is 201\", function () {\r",
+							"    pm.response.to.have.status(201);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Validate Response as Non-Empty Object of Users\",()=>{\r",
+							"    pm.expect(jsonData).to.be.a('object').and.not.be.empty;\r",
+							"});\r",
+							"\r",
+							"const singleuser_schema =\r",
+							"{\r",
+							"  \"type\": \"object\",\r",
+							"  \"properties\": {\r",
+							"    \"email\": {\r",
+							"      \"type\": \"string\"\r",
+							"    },\r",
+							"    \"username\": {\r",
+							"      \"type\": \"string\"\r",
+							"    },\r",
+							"    \"password\": {\r",
+							"      \"type\": \"string\"\r",
+							"    },\r",
+							"    \"name\": {\r",
+							"      \"type\": \"object\",\r",
+							"      \"properties\": {\r",
+							"        \"firstname\": {\r",
+							"          \"type\": \"string\"\r",
+							"        },\r",
+							"        \"lastname\": {\r",
+							"          \"type\": \"string\"\r",
+							"        }\r",
+							"      },\r",
+							"      \"required\": [\"firstname\", \"lastname\"]\r",
+							"    },\r",
+							"    \"address\": {\r",
+							"      \"type\": \"object\",\r",
+							"      \"properties\": {\r",
+							"        \"city\": {\r",
+							"          \"type\": \"string\"\r",
+							"        },\r",
+							"        \"street\": {\r",
+							"          \"type\": \"string\"\r",
+							"        },\r",
+							"        \"number\": {\r",
+							"          \"type\": \"integer\"\r",
+							"        },\r",
+							"        \"zipcode\": {\r",
+							"          \"type\": \"string\"\r",
+							"        },\r",
+							"        \"geolocation\": {\r",
+							"          \"type\": \"object\",\r",
+							"          \"properties\": {\r",
+							"            \"lat\": {\r",
+							"              \"type\": \"string\"\r",
+							"            },\r",
+							"            \"long\": {\r",
+							"              \"type\": \"string\"\r",
+							"            }\r",
+							"          },\r",
+							"          \"required\": [\"lat\", \"long\"]\r",
+							"        }\r",
+							"      },\r",
+							"      \"required\": [\"city\", \"street\", \"number\", \"zipcode\", \"geolocation\"]\r",
+							"    },\r",
+							"    \"phone\": {\r",
+							"      \"type\": \"string\"\r",
+							"    },\r",
+							"    \"id\": {\r",
+							"      \"type\": \"integer\"\r",
+							"    }\r",
+							"  },\r",
+							"  \"required\": [\"email\", \"username\", \"password\", \"name\", \"address\", \"phone\", \"id\"]\r",
+							"}\r",
+							"\r",
+							"pm.test(\"Expected JSON schema validation\", function(){\r",
+							"        pm.response.to.have.jsonSchema(singleuser_schema);\r",
+							"});\r",
+							"\r",
+							"// Validate the response contains the expected fields\r",
+							"pm.test(\"Response contains required fields\", function () {\r",
+							"    pm.expect(jsonData).to.have.all.keys(\"id\", \"email\", \"username\", \"password\", \"name\", \"address\", \"phone\");\r",
+							"    pm.expect(jsonData.name).to.have.all.keys(\"firstname\", \"lastname\");\r",
+							"    pm.expect(jsonData.address).to.have.all.keys(\"city\", \"street\", \"number\", \"zipcode\", \"geolocation\");\r",
+							"    pm.expect(jsonData.address.geolocation).to.have.all.keys(\"lat\", \"long\");\r",
+							"});\r",
+							"\r",
+							"// Validate that the response fields match the input values\r",
+							"pm.test(\"Validate response fields match input values\", function () {\r",
+							"    pm.expect(jsonData.email).to.eql(pm.collectionVariables.get(\"email\"));\r",
+							"    pm.expect(jsonData.username).to.eql(pm.collectionVariables.get(\"username\"));\r",
+							"    pm.expect(jsonData.password).to.eql(pm.collectionVariables.get(\"password\"));\r",
+							"    pm.expect(jsonData.name.firstname).to.eql(pm.collectionVariables.get(\"firstname\"));\r",
+							"    pm.expect(jsonData.name.lastname).to.eql(pm.collectionVariables.get(\"lastname\"));\r",
+							"    pm.expect(jsonData.address.city).to.eql(pm.collectionVariables.get(\"city\"));\r",
+							"    pm.expect(jsonData.address.street).to.eql(pm.collectionVariables.get(\"street\"));\r",
+							"    pm.expect(jsonData.address.number).to.eql(pm.collectionVariables.get(\"number\"));\r",
+							"    pm.expect(jsonData.address.zipcode).to.eql(pm.collectionVariables.get(\"zipcode\"));\r",
+							"    pm.expect(jsonData.address.geolocation.lat).to.eql(pm.collectionVariables.get(\"lat\"));\r",
+							"    pm.expect(jsonData.address.geolocation.long).to.eql(pm.collectionVariables.get(\"long\"));\r",
+							"    pm.expect(jsonData.phone).to.eql(pm.collectionVariables.get(\"phone\"));\r",
+							"});\r",
+							"\r",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"protocolProfileBehavior": {
+				"disabledSystemHeaders": {}
+			},
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "POST",
+				"header": [
+					{
+						"key": "Access-Control-Request-Headers",
+						"value": "",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"email\": \"{{email}}\",\r\n    \"username\": \"{{username}}\",\r\n    \"password\": \"{{password}}\",\r\n    \"name\": {\r\n        \"firstname\": \"{{firstname}}\",\r\n        \"lastname\": \"{{lastname}}\"\r\n    },\r\n    \"address\": {\r\n        \"city\": \"{{city}}\",\r\n        \"street\": \"{{street}}\",\r\n        \"number\": {{number}},\r\n        \"zipcode\": \"{{zipcode}}\",\r\n        \"geolocation\": {\r\n            \"lat\": \"{{lat}}\",\r\n            \"long\": \"{{long}}\"\r\n        }\r\n    },\r\n    \"phone\": \"{{phone}}\"\r\n}\r\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{BaseUrl}}/users",
+					"host": [
+						"{{BaseUrl}}"
+					],
+					"path": [
+						"users"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Update User",
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				},
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"const jsonData = pm.response.json();\r",
+							"\r",
+							"pm.test(\"Status code is 200\", function () {\r",
+							"    pm.response.to.have.status(200);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Validate Response as Non-Empty Object of Users\",()=>{\r",
+							"    pm.expect(jsonData).to.be.a('object').and.not.be.empty;\r",
+							"});\r",
+							"\r",
+							"const singleuser_schema ={\r",
+							"  \"type\": \"object\",\r",
+							"  \"properties\": {\r",
+							"    \"email\": {\r",
+							"      \"type\": \"string\"\r",
+							"    },\r",
+							"    \"username\": {\r",
+							"      \"type\": \"string\"\r",
+							"    },\r",
+							"    \"password\": {\r",
+							"      \"type\": \"string\"\r",
+							"    },\r",
+							"    \"name\": {\r",
+							"      \"type\": \"object\",\r",
+							"      \"properties\": {\r",
+							"        \"firstname\": {\r",
+							"          \"type\": \"string\"\r",
+							"        },\r",
+							"        \"lastname\": {\r",
+							"          \"type\": \"string\"\r",
+							"        }\r",
+							"      },\r",
+							"      \"required\": [\"firstname\", \"lastname\"]\r",
+							"    },\r",
+							"    \"address\": {\r",
+							"      \"type\": \"object\",\r",
+							"      \"properties\": {\r",
+							"        \"city\": {\r",
+							"          \"type\": \"string\"\r",
+							"        },\r",
+							"        \"street\": {\r",
+							"          \"type\": \"string\"\r",
+							"        },\r",
+							"        \"number\": {\r",
+							"          \"type\": \"integer\"\r",
+							"        },\r",
+							"        \"zipcode\": {\r",
+							"          \"type\": \"string\"\r",
+							"        },\r",
+							"        \"geolocation\": {\r",
+							"          \"type\": \"object\",\r",
+							"          \"properties\": {\r",
+							"            \"lat\": {\r",
+							"              \"type\": \"string\"\r",
+							"            },\r",
+							"            \"long\": {\r",
+							"              \"type\": \"string\"\r",
+							"            }\r",
+							"          },\r",
+							"          \"required\": [\"lat\", \"long\"]\r",
+							"        }\r",
+							"      },\r",
+							"      \"required\": [\"city\", \"street\", \"number\", \"zipcode\", \"geolocation\"]\r",
+							"    },\r",
+							"    \"phone\": {\r",
+							"      \"type\": \"string\"\r",
+							"    },\r",
+							"    \"id\": {\r",
+							"      \"type\": \"integer\"\r",
+							"    }\r",
+							"  },\r",
+							"  \"required\": [\"email\", \"username\", \"password\", \"name\", \"address\", \"phone\", \"id\"]\r",
+							"}\r",
+							"\r",
+							"pm.test(\"Expected JSON schema validation\", function(){\r",
+							"        pm.response.to.have.jsonSchema(singleuser_schema);\r",
+							"});\r",
+							"\r",
+							"// Validate the response contains the expected fields\r",
+							"pm.test(\"Response contains required fields\", function () {\r",
+							"    pm.expect(jsonData).to.have.all.keys(\"id\", \"email\", \"username\", \"password\", \"name\", \"address\", \"phone\");\r",
+							"    pm.expect(jsonData.name).to.have.all.keys(\"firstname\", \"lastname\");\r",
+							"    pm.expect(jsonData.address).to.have.all.keys(\"city\", \"street\", \"number\", \"zipcode\", \"geolocation\");\r",
+							"    pm.expect(jsonData.address.geolocation).to.have.all.keys(\"lat\", \"long\");\r",
+							"});\r",
+							"\r",
+							"// Validate that the response fields match the input values\r",
+							"pm.test(\"Validate response fields match input values\", function () {\r",
+							"    pm.expect(jsonData.email).to.eql(pm.collectionVariables.get(\"email\"));\r",
+							"    pm.expect(jsonData.username).to.eql(pm.collectionVariables.get(\"username\"));\r",
+							"    pm.expect(jsonData.password).to.eql(pm.collectionVariables.get(\"password\"));\r",
+							"    pm.expect(jsonData.name.firstname).to.eql(pm.collectionVariables.get(\"firstname\"));\r",
+							"    pm.expect(jsonData.name.lastname).to.eql(pm.collectionVariables.get(\"lastname\"));\r",
+							"    pm.expect(jsonData.address.city).to.eql(pm.collectionVariables.get(\"city\"));\r",
+							"    pm.expect(jsonData.address.street).to.eql(pm.collectionVariables.get(\"street\"));\r",
+							"    pm.expect(jsonData.address.number).to.eql(pm.collectionVariables.get(\"number\"));\r",
+							"    pm.expect(jsonData.address.zipcode).to.eql(pm.collectionVariables.get(\"zipcode\"));\r",
+							"    pm.expect(jsonData.address.geolocation.lat).to.eql(pm.collectionVariables.get(\"lat\"));\r",
+							"    pm.expect(jsonData.address.geolocation.long).to.eql(pm.collectionVariables.get(\"long\"));\r",
+							"    pm.expect(jsonData.phone).to.eql(pm.collectionVariables.get(\"phone\"));\r",
+							"});\r",
+							"\r",
+							"\r",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "PUT",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"email\": \"{{email}}\",\r\n    \"username\": \"{{username}}\",\r\n    \"password\": \"{{password}}\",\r\n    \"name\": {\r\n        \"firstname\": \"{{firstname}}\",\r\n        \"lastname\": \"{{lastname}}\"\r\n    },\r\n    \"address\": {\r\n        \"city\": \"{{city}}\",\r\n        \"street\": \"{{street}}\",\r\n        \"number\": {{number}},\r\n        \"zipcode\": \"{{zipcode}}\",\r\n        \"geolocation\": {\r\n            \"lat\": \"{{lat}}\",\r\n            \"long\": \"{{long}}\"\r\n        }\r\n    },\r\n    \"phone\": \"{{phone}}\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{BaseUrl}}/users/{{id}}",
+					"host": [
+						"{{BaseUrl}}"
+					],
+					"path": [
+						"users",
+						"{{id}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "New Request",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"const jsonData = pm.response.json();\r",
+							"pm.test(\"Verify status code is 200 OK\", function () {\r",
+							"    pm.response.to.have.status(200);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Verify updated fields\", function () {\r",
+							"    pm.expect(jsonData.email).to.eql(pm.collectionVariables.get(\"email\"));\r",
+							"    pm.expect(jsonData.firstname).to.eql(pm.collectionVariables.get(\"firstname\"));\r",
+							"    pm.expect(jsonData.phone).to.eql(pm.collectionVariables.get(\"phone\"));\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "PATCH",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"email\": \"{{email}}\",\r\n  \"firstname\": \"{{firstname}}\",\r\n  \"phone\": \"{{phone}}\"\r\n}\r\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{BaseUrl}}/users/{{id}}",
+					"host": [
+						"{{BaseUrl}}"
+					],
+					"path": [
+						"users",
+						"{{id}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Delete User",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"const jsonData = pm.response.json();\r",
+							"pm.test(\"Status code is 204\", function () {\r",
+							"    pm.response.to.have.status(200)\r",
+							"})\r",
+							"\r",
+							"pm.test(\"Response is empty\",()=>{\r",
+							"    pm.expect(jsonData).to.be.empty;\r",
+							"})\r",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"email\": \"{{Email}}\",\r\n    \"username\": \"{{Username}}\",\r\n    \"password\": \"{{Password}}\",\r\n    \"name\": {\r\n        \"firstname\": \"{{Firstname}}\",\r\n        \"lastname\": \"{{Lastname}}\"\r\n    },\r\n    \"address\": {\r\n        \"city\": \"{{City}}\",\r\n        \"street\": \"{{Street}}\",\r\n        \"number\": {{Number}},\r\n        \"zipcode\": \"{{Zipcode}}\",\r\n        \"geolocation\": {\r\n            \"lat\": \"{{Lat}}\",\r\n            \"long\": \"{{Long}}\"\r\n        }\r\n    },\r\n    \"phone\": \"{{Phone}}\"\r\n}"
+				},
+				"url": {
+					"raw": "{{BaseUrl}}/users/{{id}}",
+					"host": [
+						"{{BaseUrl}}"
+					],
+					"path": [
+						"users",
+						"{{id}}"
+					]
+				}
+			},
+			"response": []
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"exec": [
+					"pm.collectionVariables.set(\"id\", pm.iterationData.get(\"id\"));\r",
+					"pm.collectionVariables.set(\"email\", pm.iterationData.get(\"email\"));\r",
+					"pm.collectionVariables.set(\"username\", pm.iterationData.get(\"username\"));\r",
+					"pm.collectionVariables.set(\"password\", pm.iterationData.get(\"password\"));\r",
+					"pm.collectionVariables.set(\"firstname\", pm.iterationData.get(\"firstname\"));\r",
+					"pm.collectionVariables.set(\"lastname\", pm.iterationData.get(\"lastname\"));\r",
+					"pm.collectionVariables.set(\"city\", pm.iterationData.get(\"city\"));\r",
+					"pm.collectionVariables.set(\"street\", pm.iterationData.get(\"street\"));\r",
+					"pm.collectionVariables.set(\"number\", pm.iterationData.get(\"number\"));\r",
+					"pm.collectionVariables.set(\"zipcode\", pm.iterationData.get(\"zipcode\"));\r",
+					"pm.collectionVariables.set(\"lat\", pm.iterationData.get(\"lat\"));\r",
+					"pm.collectionVariables.set(\"long\", pm.iterationData.get(\"long\"));\r",
+					"pm.collectionVariables.set(\"phone\", pm.iterationData.get(\"phone\"));"
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "ExpectedUserCount",
+			"value": ""
+		},
+		{
+			"key": "UserCount",
+			"value": ""
+		},
+		{
+			"key": "ExpectedUserCountUserCount",
+			"value": ""
+		},
+		{
+			"key": "id",
+			"value": ""
+		},
+		{
+			"key": "email",
+			"value": ""
+		},
+		{
+			"key": "username",
+			"value": ""
+		},
+		{
+			"key": "password",
+			"value": ""
+		},
+		{
+			"key": "firstname",
+			"value": ""
+		},
+		{
+			"key": "lastname",
+			"value": ""
+		},
+		{
+			"key": "city",
+			"value": ""
+		},
+		{
+			"key": "street",
+			"value": ""
+		},
+		{
+			"key": "number",
+			"value": ""
+		},
+		{
+			"key": "zipcode",
+			"value": ""
+		},
+		{
+			"key": "lat",
+			"value": ""
+		},
+		{
+			"key": "long",
+			"value": ""
+		},
+		{
+			"key": "phone",
+			"value": ""
+		}
+	]
+}
